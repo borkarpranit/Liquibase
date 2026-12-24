@@ -15,3 +15,9 @@ INSERT INTO "employee" ("emp_id", "emp_company", "emp_email", "emp_name") VALUES
 -- changeset PRANIT_BORKAR:1798026384676-1 splitStatements:false
 CREATE TABLE "student" ("stu_id" INTEGER NOT NULL, "stu_school" VARCHAR(255), "stu_email" VARCHAR(255), "stu_name" VARCHAR(255), CONSTRAINT "student_pkey" PRIMARY KEY ("stu_id"));
 -- rollback DROP TABLE student
+
+--changeset PRANIT_BORKAR:1798097385324-1 splitStatements:false
+ALTER TABLE "student" ADD COLUMN stu_marks INTEGER;
+
+--changeset PRANIT_BORKAR:1798069214590-1 splitStatements:false
+ALTER TABLE "student" ADD COLUMN stu_address INTEGER;
