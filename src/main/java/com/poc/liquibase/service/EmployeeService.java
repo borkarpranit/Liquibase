@@ -7,7 +7,7 @@ import com.poc.liquibase.servicei.EmployeeServiceI;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
-
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -59,6 +59,31 @@ public class EmployeeService implements EmployeeServiceI {
         });
 
         return employee;
+    }
+
+    @Override
+    public List<Employee> getAllEmployees() {
+        log.info("Fetching all employees");
+
+        List<Employee> employees = employeeRepository.findAll();
+
+        log.info("Total employees found: {}", employees.size());
+
+        return employees;
+    }
+
+    @Override
+    public void deleteEmployee(int employeeId) {
+
+        Optional<Employee> employee = employeeRepository.findById(employeeId);
+
+        if (employee.isEmpty()) {
+            throw new EmployeeException("Employee not found with ID: " + employeeId);
+        }
+
+        employeeRepository.deleteById(employeeId);
+
+        log.info("Employee deleted successfully with ID: {}", employeeId);
     }
 
 }
