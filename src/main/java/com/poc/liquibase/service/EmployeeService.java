@@ -4,6 +4,8 @@ import com.poc.liquibase.entity.Employee;
 import com.poc.liquibase.exception.EmployeeException;
 import com.poc.liquibase.repository.EmployeeRepository;
 import com.poc.liquibase.servicei.EmployeeServiceI;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -12,6 +14,7 @@ import java.util.Optional;
 public class EmployeeService implements EmployeeServiceI {
 
     private final EmployeeRepository employeeRepository;
+    private static final Logger log = LoggerFactory.getLogger(EmployeeService.class);
 
     public EmployeeService(EmployeeRepository employeeRepository) {
         this.employeeRepository = employeeRepository;
@@ -22,7 +25,19 @@ public class EmployeeService implements EmployeeServiceI {
     }
 
     public Employee getEmployeeById(int employeeId) {
-        return employeeRepository.findById(employeeId).get();
+        try {
+            Optional<Employee> employee = employeeRepository.findById(employeeId);
+            if (employee.isPresent()) {
+                log.info("Employee: {}", employee.get());
+                return employee.get();
+            } else {
+                log.error("Employee Not found!");
+                throw new EmployeeException("Employee not found!");
+            }
+        } catch (IllegalArgumentException ex) {
+            log.error("EmployeeId is null, please pass a valid ID");
+            throw ex;
+        }
     }
 
     public Employee updateEmployee(Employee updatedEmployee, int employeeId) {
